@@ -33,7 +33,7 @@ type app struct {
 }
 
 // Nunca se cierran, estén donde estén instalados.
-var nombresProtegidos = regexp.MustCompile(`^(explorer|dwm|msedgewebview2|msmpeng|nissrv|securityhealth.*|vmmem.*|onedrive|soplo)$`)
+var nombresProtegidos = regexp.MustCompile(`^(explorer|dwm|msedgewebview2|msmpeng|nissrv|securityhealth.*|vmmem.*|onedrive|soplo.*|widget.*|microsoftstartfeedprovider)$`)
 
 // Controladores, utilidades del fabricante y antivirus.
 var fabricantesProtegidos = regexp.MustCompile(`(?i)intel|realtek|nvidia|advanced micro|asus|synaptics|\belan|dolby|lenovo|hp inc|hewlett|dell|acer|avast|avg |kaspersky|eset|bitdefender|mcafee|norton|symantec|malwarebytes|sophos|trend micro`)
@@ -84,9 +84,9 @@ func listarApps() []*app {
 		return nil // sin saber dónde está Windows no se ofrece cerrar nada
 	}
 	dirWin = strings.ToLower(filepath.Clean(dirWin)) + `\`
-	conVentana := map[uint32]bool{}
+	tieneVentana := map[uint32]bool{}
 	for _, v := range ventanas() {
-		conVentana[v.pid] = true
+		tieneVentana[v.pid] = true
 	}
 	padre := uint32(os.Getppid())
 	porID := map[string]*app{}
@@ -101,7 +101,7 @@ func listarApps() []*app {
 		}
 		a.procs = append(a.procs, c.proceso)
 		a.memoria += c.memoria
-		a.ventana = a.ventana || conVentana[c.pid]
+		a.ventana = a.ventana || tieneVentana[c.pid]
 		ruta, critico := detalle(c.pid)
 		min := strings.ToLower(ruta)
 		// Si no se puede saber qué es, se protege.
@@ -170,16 +170,20 @@ func version(ruta string) (desc, empresa string) {
 }
 
 type ventana struct {
-	h   windows.HWND
+	h   windows.HWND // la ventana a la que hay que pedirle que se cierre
 	pid uint32
+	// La app vive dentro de un marco de Windows, como la Calculadora.
+	enMarco bool
 }
 
 var (
-	halladas []ventana // solo se usa dentro de ventanas(), que nunca corre dos veces a la vez
+	halladas []ventana    // solo se usa dentro de ventanas(), que nunca corre dos veces a la vez
+	marco    windows.HWND // marco que se está recorriendo; mismo cuidado
 	cbHija   = syscall.NewCallback(func(h windows.HWND, _ uintptr) uintptr {
+		// La app de la tienda es dueña de la hija, pero quien atiende la X es el marco.
 		var pid uint32
 		windows.GetWindowThreadProcessId(h, &pid)
-		halladas = append(halladas, ventana{h, pid})
+		halladas = append(halladas, ventana{marco, pid, true})
 		return 1
 	})
 	cbVentana = syscall.NewCallback(func(h windows.HWND, _ uintptr) uintptr {
@@ -199,10 +203,11 @@ var (
 		}
 		var pid uint32
 		windows.GetWindowThreadProcessId(h, &pid)
-		halladas = append(halladas, ventana{h, pid})
+		halladas = append(halladas, ventana{h, pid, false})
 		var clase [64]uint16
 		windows.GetClassName(h, &clase[0], 64)
 		if windows.UTF16ToString(clase[:]) == "ApplicationFrameWindow" { // las apps de la tienda viven dentro de este marco
+			marco = h
 			windows.EnumChildWindows(h, cbHija, nil)
 		}
 		return 1
@@ -217,10 +222,14 @@ func ventanas() []ventana {
 
 // cerrar devuelve "ok", "pregunta" (sigue con ventana, quizá pide guardar) o "sigue".
 func (a *app) cerrar() string {
+	enMarco := false
 	if a.ventana {
+		avisadas := map[windows.HWND]bool{}
 		for _, v := range ventanas() {
 			for _, p := range a.procs {
-				if v.pid == p.pid {
+				if v.pid == p.pid && !avisadas[v.h] {
+					avisadas[v.h] = true
+					enMarco = enMarco || v.enMarco
 					user32.NewProc("PostMessageW").Call(uintptr(v.h), 0x10, 0, 0) // WM_CLOSE, como pulsar la X
 				}
 			}
@@ -231,7 +240,10 @@ func (a *app) cerrar() string {
 				return "ok"
 			}
 		}
-	} else {
+	}
+	// Sin ventana se termina. Las que viven en un marco, al cerrarse, quedan un rato
+	// en pausa con todo guardado, y Windows cuenta con que se las pueda terminar.
+	if !a.ventana || enMarco && !conVentana(a.vivos()) {
 		for _, p := range a.vivos() {
 			if h, err := windows.OpenProcess(windows.PROCESS_TERMINATE|windows.PROCESS_QUERY_LIMITED_INFORMATION|windows.SYNCHRONIZE, false, p.pid); err == nil {
 				var c, x windows.Filetime
@@ -247,14 +259,21 @@ func (a *app) cerrar() string {
 	if len(vivos) == 0 {
 		return "ok"
 	}
+	if conVentana(vivos) {
+		return "pregunta"
+	}
+	return "sigue"
+}
+
+func conVentana(ps []proceso) bool {
 	for _, v := range ventanas() {
-		for _, p := range vivos {
+		for _, p := range ps {
 			if v.pid == p.pid {
-				return "pregunta"
+				return true
 			}
 		}
 	}
-	return "sigue"
+	return false
 }
 
 // vivos compara también la hora de creación, porque Windows recicla los números de proceso.

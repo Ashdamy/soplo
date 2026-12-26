@@ -257,7 +257,7 @@ function review(){
   (cp?'<h3>Se compacta</h3>'+ul(['Las demás apps escondidas']):'')+
   (as.length?'<p class="warn">Guarda tu trabajo. Las apps escondidas se cierran de golpe, y puede cortarse una llamada o una descarga.</p>':'')+
   (cs.some(c=>c.id==='bin')?'<p class="warn">Lo que hay en la papelera no se podrá recuperar.</p>':'')+
-  '<p>Lo borrado no se puede deshacer.</p>',
+  (cs.length?'<p>Lo borrado no se puede deshacer.</p>':''),
   [['Todavía no'],['Sí, soplar',()=>{scrollTo({top:$('parts').offsetTop-20});clean(cs,as,cp)},'go']]);
 }
 $('main').onclick=$('main2').onclick=review;
@@ -279,7 +279,7 @@ async function clean(cs,as,cp){
  if(err)note('La limpieza se quedó a medias. '+err.message);
  box(err?'Quedó a medias':'¡Listo, soplado!','<ul>'+[
   cs.length&&`Borré ${fmt(b)} del disco`,
-  after&&(as.length||cp)&&(ram>0?`Tienes ${fmt(ram)} más de memoria libre`:'La memoria libre no subió: otras apps ocuparon lo que se soltó'),
+  after&&(ok||cp)&&(ram>0?`Tienes ${fmt(ram)} más de memoria libre`:'La memoria libre no subió: otras apps ocuparon lo que se soltó'),
   ok&&`Cerré ${pl(ok,'app','apps')}`,
   sk&&`Dejé ${pl(sk,'archivo','archivos')} porque están en uso o piden administrador`,
   ab&&`No toqué la caché de ${esc(ab)} porque está abierto`,
