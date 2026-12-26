@@ -2,7 +2,10 @@
   <img src="recursos/portada.png" alt="Soplo: mira qué ocupa tu PC con Windows y elige qué se va" width="100%">
 </p>
 
-<p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-1a2ea8?style=for-the-badge" alt="Leer en español" height="34"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in%20English-555555?style=for-the-badge" alt="Read in English" height="34"></a>
+</p>
 
 <p align="center">
   <a href="../../actions/workflows/compilar.yml"><img src="../../actions/workflows/compilar.yml/badge.svg?branch=main" alt="Estado de la compilación"></a>
