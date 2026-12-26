@@ -1,0 +1,52 @@
+name: Compilar
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - run: go vet .
+      - run: go test -v .
+      - run: go build -trimpath -ldflags "-s -w -H windowsgui" -o Soplo.exe .
+      - name: Abrir la ventana de verdad
+        shell: pwsh
+        run: |
+          $p = Start-Process .\Soplo.exe -PassThru
+          Start-Sleep 15
+          $p.Refresh()
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object Drawing.Bitmap $b.Width, $b.Height
+          [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+          $i.Save("$pwd\ventana.png")
+          if ($p.HasExited) { throw "Soplo se cerró solo" }
+          "Título: $($p.MainWindowTitle)"
+          $hijos = @(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($p.Id) and Name='msedgewebview2.exe'").Count
+          "Procesos de WebView2: $hijos"
+          if ($p.MainWindowTitle -ne 'Soplo' -or $hijos -lt 1) { throw "La ventana no cargó" }
+          Stop-Process $p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Soplo
+          path: |
+            Soplo.exe
+            ventana.png
+      - if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum Soplo.exe > Soplo.exe.sha256
+          gh release create "$GITHUB_REF_NAME" Soplo.exe Soplo.exe.sha256 --title "Soplo $GITHUB_REF_NAME" --generate-notes
