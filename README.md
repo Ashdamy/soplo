@@ -63,3 +63,7 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o Soplo.exe .
 La página nunca le manda rutas al motor, solo nombres de categorías y de apps.
 
 `terceros/` incluye [go-webview2](https://github.com/jchv/go-webview2), [go-winloader](https://github.com/jchv/go-winloader) y [golang.org/x/sys](https://github.com/golang/sys), cada uno con su licencia. La letra es [Barlow](https://github.com/jpt/barlow), con licencia OFL.
+
+## Licencia
+
+[MIT](LICENSE). Puedes usarlo, modificarlo y compartirlo si mantienes el aviso de autoría. Lo que hay en `terceros/` conserva su propia licencia.
