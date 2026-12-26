@@ -49,4 +49,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum Soplo.exe > Soplo.exe.sha256
-          gh release create "$GITHUB_REF_NAME" Soplo.exe Soplo.exe.sha256 --title "Soplo $GITHUB_REF_NAME" --generate-notes
+          # Si la versión se creó desde la página de GitHub, solo se le añaden los archivos.
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Soplo $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" Soplo.exe Soplo.exe.sha256 --clobber
