@@ -1,69 +1,153 @@
-# Soplo
+<p align="center">
+  <img src="recursos/portada.png" alt="Soplo: mira qué ocupa tu PC con Windows y elige qué se va" width="100%">
+</p>
 
-Limpiador de disco y memoria para Windows. La basura del disco son pelusas y las apps que gastan RAM son chips: tocas lo que se va, confirmas y listo.
+<p align="center">
+  <a href="../../actions/workflows/compilar.yml"><img src="../../actions/workflows/compilar.yml/badge.svg?branch=main" alt="Estado de la compilación"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20y%2011-1a2ea8" alt="Windows 10 y 11">
+  <img src="https://img.shields.io/badge/hecho%20con-Go-4b63f0" alt="Hecho con Go">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-efe6d4" alt="Licencia MIT"></a>
+</p>
 
-![Pantalla de Soplo con datos de ejemplo](recursos/captura.png)
+<p align="center">
+  <b>Un limpiador de disco y memoria para Windows que se entiende sin saber de computadores.</b><br>
+  Gratis, de código abierto y sin conexión a internet.
+</p>
 
-## Descargar
+<p align="center">
+  <a href="../../releases/latest"><b>Descargar Soplo.exe</b></a> ·
+  <a href="#cómo-funciona">Cómo funciona</a> ·
+  <a href="#qué-borra-exactamente">Qué borra</a> ·
+  <a href="#preguntas-frecuentes">Preguntas</a>
+</p>
 
-Baja `Soplo.exe` desde [Releases](../../releases/latest) y ábrelo. No se instala.
+![Soplo escanea, muestra la basura como pelusas y la borra después de confirmar](recursos/demo.gif)
 
-- Windows 10 u 11 de 64 bits.
-- Usa Microsoft Edge WebView2. Windows 11 ya lo trae; si falta, Soplo te avisa.
-- El programa no tiene firma digital, así que Windows puede mostrar "Windows protegió su PC". Si prefieres no confiar en el `.exe`, compílalo tú con los pasos de abajo.
+<p align="center"><sub>Demostración con datos de ejemplo.</sub></p>
 
-## Qué borra
+## Por qué existe
 
-| Pelusa | Carpeta | Viene marcada |
-|---|---|---|
-| Sobras de tus apps | `%LOCALAPPDATA%\Temp`, con más de 24 horas | Sí |
-| Sobras de Windows | `C:\Windows\Temp`, con más de 24 horas | Sí |
+Muchos limpiadores muestran listas técnicas y un botón que no explica qué va a pasar. Soplo dibuja tu PC por dentro: la basura del disco son **pelusas** y las apps que gastan memoria son **chips**. Tocas uno, lees qué es y qué pasa si lo quitas, y decides.
+
+- **Claro.** Cada elemento se explica en una frase, sin tecnicismos.
+- **Con tu permiso.** Siempre ves la lista completa antes de borrar o cerrar algo.
+- **Privado.** No se conecta a internet, no pide cuenta y no envía datos.
+- **Ligero.** Es un solo archivo de unos 4 MB que no se instala.
+
+## Cómo funciona
+
+1. **Escanea.** Soplo mide tus cachés, archivos temporales y apps abiertas. Todavía no toca nada.
+2. **Elige.** Lo recomendado viene marcado. Las pelusas despiertas se van y las dormidas se quedan.
+3. **Sopla.** Revisas la lista, confirmas y ves cuánto espacio y memoria recuperaste.
+
+| Disco | Memoria |
+|---|---|
+| ![Pelusas de distintos tamaños según lo que ocupa cada tipo de archivo](recursos/disco.png) | ![Chips con las apps que usan memoria](recursos/memoria.png) |
+
+## Descarga
+
+1. Baja `Soplo.exe` desde [la última versión](../../releases/latest).
+2. Ábrelo y pulsa **Escanear mi PC**.
+
+Necesitas Windows 10 u 11 de 64 bits. Soplo usa Microsoft Edge WebView2, que Windows 11 ya trae; si falta, te avisa.
+
+> [!NOTE]
+> Soplo aún no tiene firma digital, así que Windows puede mostrar "Windows protegió su PC". Para abrirlo, pulsa **Más información** y luego **Ejecutar de todas formas**. Si prefieres no confiar en el `.exe`, puedes [compilarlo tú](#compilar-desde-el-código).
+
+## Qué borra exactamente
+
+| Pelusa | Qué incluye | Viene marcada |
+|---|---|:---:|
+| Sobras de tus apps | `%LOCALAPPDATA%\Temp`, solo con más de 24 horas | Sí |
+| Sobras de Windows | `C:\Windows\Temp`, solo con más de 24 horas | Sí |
 | Caché del navegador | Chrome, Edge, Brave, Opera y Firefox | Sí |
-| Caché de Discord, VS Code y Slack | Solo sus carpetas de caché | Sí |
+| Caché de apps | Discord, VS Code y Slack | Sí |
 | Miniaturas de fotos | `thumbcache_*.db` del Explorador | Sí |
 | Informes de errores | `CrashDumps` y `WER` | Sí |
 | Caché de juegos | DirectX, NVIDIA y AMD | No |
 | Descargas de npm y pip | `npm-cache\_cacache` y `pip\Cache` | No |
 | Papelera | Papelera de reciclaje | No |
 
-**Lo borrado no pasa por la papelera y no se puede recuperar.**
+> [!WARNING]
+> Lo que borra Soplo no pasa por la papelera y no se puede recuperar. Revisa la lista antes de confirmar.
 
-## Qué no toca
+### Qué protege
 
-- Contraseñas, historial, sesiones ni documentos.
-- La caché de un navegador, Discord, VS Code o Slack si está abierto, salvo que también lo marques para cerrar.
-- Enlaces y uniones de carpetas: nunca los sigue.
-- Procesos de Windows, controladores y los antivirus más comunes: están protegidos y no se ofrecen para cerrar.
+- **Tus datos.** No toca contraseñas, historial, sesiones ni documentos.
+- **Apps en uso.** No borra la caché de un navegador, Discord, VS Code o Slack mientras esté abierto, salvo que también lo marques para cerrar.
+- **El sistema.** Los procesos de Windows, los controladores y los antivirus más comunes no se ofrecen para cerrar.
+- **Otras carpetas.** Solo trabaja en una lista fija de ubicaciones y nunca sigue enlaces hacia otras.
 
-Las apps con ventana se cierran como si pulsaras la X, así pueden pedirte que guardes. Las que corren sin ventana se cierran de golpe. Soplo no se conecta a internet ni envía datos.
+## Preguntas frecuentes
 
-## Sobre la memoria
+<details>
+<summary><b>¿Va a hacer más rápido mi PC?</b></summary>
+<br>
+Depende. Si te queda poca memoria libre, cerrar apps que no usas puede notarse. Borrar cachés recupera espacio, pero no acelera el equipo por sí solo.
+</details>
 
-Cerrar apps es lo que libera RAM de verdad. La opción "Compactar" solo baja el consumo un rato, porque las apps vuelven a pedir esa memoria. Viene apagada.
+<details>
+<summary><b>¿Puedo perder trabajo sin guardar?</b></summary>
+<br>
+Las apps con ventana se cierran como si pulsaras la X, así que pueden pedirte que guardes. Las que corren sin ventana se cierran de golpe, y puede cortarse una llamada o una descarga. Guarda lo que tengas abierto antes de limpiar.
+</details>
 
-## Compilar
+<details>
+<summary><b>¿Qué hace "Compactar"?</b></summary>
+<br>
+Baja un rato el consumo de memoria sin cerrar nada, pero las apps vuelven a pedir esa memoria al usarlas. Por eso viene apagado. Cerrar apps es lo que libera memoria de verdad.
+</details>
 
-Necesitas [Go](https://go.dev/dl/) 1.26 o más nuevo. Las librerías ya están en `terceros/`.
+<details>
+<summary><b>¿Limpia el registro de Windows?</b></summary>
+<br>
+No. Libera muy poco y puede dañar el sistema.
+</details>
+
+<details>
+<summary><b>¿Necesita permisos de administrador?</b></summary>
+<br>
+No. Lo que requiera esos permisos se deja como está y se cuenta como omitido.
+</details>
+
+## Compilar desde el código
+
+Necesitas [Go](https://go.dev/dl/) 1.26 o más nuevo. Las librerías vienen incluidas, así que no se descarga nada más.
 
 ```powershell
+git clone https://github.com/Ashdamy/soplo
+cd soplo
 go test .
 go build -trimpath -ldflags "-s -w -H windowsgui" -o Soplo.exe .
 ```
 
-## Cómo está hecho
+<details>
+<summary><b>Estructura del proyecto</b></summary>
+<br>
 
 | Archivo | Qué hace |
 |---|---|
-| `main.go` | Abre la ventana y conecta la página con el motor |
+| `main.go` | Abre la ventana y conecta la interfaz con el motor |
 | `trabajo.go` | Los dos trabajos: escanear y limpiar |
 | `disco.go` | La lista fija de carpetas y el borrado |
 | `apps_windows.go` | Procesos, ventanas y protecciones |
-| `ui/index.html` | Todo el diseño |
+| `ui/index.html` | Toda la interfaz |
+| `terceros/` | Librerías incluidas |
 
-La página nunca le manda rutas al motor, solo nombres de categorías y de apps.
+La interfaz nunca le manda rutas al motor, solo nombres de categorías y de apps. Cada cambio se compila y se prueba en Windows con GitHub Actions.
 
-`terceros/` incluye [go-webview2](https://github.com/jchv/go-webview2), [go-winloader](https://github.com/jchv/go-winloader) y [golang.org/x/sys](https://github.com/golang/sys), cada uno con su licencia. La letra es [Barlow](https://github.com/jpt/barlow), con licencia OFL.
+</details>
+
+## Participar
+
+¿Encontraste un fallo o tienes una idea? [Abre un issue](../../issues/new) y cuenta qué versión de Windows usas, qué esperabas y qué pasó. Los pull requests también son bienvenidos.
+
+## Créditos
+
+Idea y dirección del proyecto: **[Santiago Restrepo Agudelo](https://github.com/Ashdamy)**. Código e interfaz desarrollados con ayuda de Claude, de Anthropic.
+
+Usa [go-webview2](https://github.com/jchv/go-webview2), [go-winloader](https://github.com/jchv/go-winloader), [golang.org/x/sys](https://github.com/golang/sys) y la tipografía [Barlow](https://github.com/jpt/barlow), cada uno con su propia licencia.
 
 ## Licencia
 
-[MIT](LICENSE). Puedes usarlo, modificarlo y compartirlo si mantienes el aviso de autoría. Lo que hay en `terceros/` conserva su propia licencia.
+[MIT](LICENSE) © 2026 Santiago Restrepo Agudelo
