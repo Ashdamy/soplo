@@ -105,7 +105,7 @@ func listarApps() []*app {
 		ruta, critico := detalle(c.pid)
 		min := strings.ToLower(ruta)
 		// Si no se puede saber qué es, se protege.
-		if ruta == "" || critico || strings.HasPrefix(min, dirWin) || c.pid == padre || c.pid == uint32(os.Getpid()) || nombresProtegidos.MatchString(id) {
+		if ruta == "" || critico || strings.HasPrefix(min, dirWin) || strings.Contains(min, `\windows defender\`) || c.pid == padre || c.pid == uint32(os.Getpid()) || nombresProtegidos.MatchString(id) {
 			a.protegida = true
 		}
 		if a.ruta == "" {
