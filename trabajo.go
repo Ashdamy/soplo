@@ -17,13 +17,20 @@ type Pedido struct {
 
 type evento = map[string]any
 
+// enUso dice si una app está abierta. Si Windows no entregó la lista de procesos
+// se asume que todas lo están, para no tocar la caché de una app en uso.
+func enUso(apps []*app) func(string) bool {
+	m := map[string]bool{}
+	for _, a := range apps {
+		m[a.id] = true
+	}
+	return func(id string) bool { return len(m) == 0 || m[id] }
+}
+
 func escanear(r Rutas, enviar func(any)) {
 	enviar(memoria())
 	apps := listarApps()
-	abiertas := map[string]bool{}
-	for _, a := range apps {
-		abiertas[a.id] = true
-	}
+	abierta := enUso(apps)
 	for _, id := range ordenCategorias {
 		enviar(evento{"t": "inicio", "id": id})
 		if id == "bin" {
@@ -38,7 +45,7 @@ func escanear(r Rutas, enviar func(any)) {
 				tot.sumar(recorrer(c, g, false, time.Now()))
 			}
 			p := evento{"b": tot.Bytes, "n": tot.Archivos}
-			if g.app != "" && abiertas[g.app] {
+			if g.app != "" && abierta(g.app) {
 				p["app"], p["nombre"] = g.app, g.nombre
 			}
 			partes = append(partes, p)
@@ -67,10 +74,7 @@ func limpiar(r Rutas, p Pedido, enviar func(any)) {
 			}
 		}
 	}
-	abiertas := map[string]bool{}
-	for _, a := range listarApps() {
-		abiertas[a.id] = true
-	}
+	abierta := enUso(listarApps())
 	for _, id := range ordenCategorias {
 		if !slices.Contains(p.Categorias, id) {
 			continue
@@ -86,7 +90,7 @@ func limpiar(r Rutas, p Pedido, enviar func(any)) {
 		var tot Resultado
 		var saltadas []string
 		for _, g := range categorias[id] {
-			if g.app != "" && abiertas[g.app] { // no se toca la caché de una app en uso
+			if g.app != "" && abierta(g.app) { // no se toca la caché de una app en uso
 				if !slices.Contains(saltadas, g.nombre) {
 					saltadas = append(saltadas, g.nombre)
 				}

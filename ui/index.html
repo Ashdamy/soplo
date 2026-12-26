@@ -287,6 +287,10 @@ async function clean(cs,as,cp){
   l('sigue')&&`Volvieron a abrirse, pasaron a segundo plano o no se dejaron cerrar: ${l('sigue')}`].filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>',[['Listo',null,'go']]);
 }
 $('rot').innerHTML=[0,1,2,3,4,5,6].map(i=>`<g transform="rotate(${i*360/7} 200 200)"><path d="M186 160C176 110 190 60 240 38C268 46 292 60 310 80C262 86 232 118 222 168Z" fill="#5a70f5"/><path d="M222 168C232 118 262 86 310 80C304 73 298 68 291 63C246 76 216 112 210 163Z" fill="#8c9cff"/></g>`).join('');
+// Esto es un programa, no una web: nada de recargar, imprimir ni abrir archivos soltados encima
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(/^f([1-9]|1[0-2])$/.test(k)&&!e.altKey||e.altKey&&/^arrow(left|right)$/.test(k)||(e.ctrlKey||e.metaKey)&&!e.altKey&&!'acvxz'.includes(k)&&k.length===1)e.preventDefault()},true);
+for(const t of['dragover','drop'])addEventListener(t,e=>e.preventDefault(),true);
+for(const t of['mousedown','mouseup'])addEventListener(t,e=>{if(e.button>2)e.preventDefault()},true);
 reset();render();
 }
 </script>

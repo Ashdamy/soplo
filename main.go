@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"sync/atomic"
+	"time"
 	"unsafe"
 
 	webview2 "github.com/jchv/go-webview2"
@@ -25,6 +26,10 @@ func aviso(texto string) {
 	c, _ := windows.UTF16PtrFromString("Soplo")
 	windows.MessageBox(0, t, c, windows.MB_OK|windows.MB_ICONINFORMATION)
 }
+
+// La ventana es solo una página local. Se le corta la red al componente de
+// Microsoft que la dibuja, porque si no se conecta por su cuenta.
+const argumentosSinRed = `--host-resolver-rules="MAP * ~NOTFOUND" --no-proxy-server --disable-background-networking --disable-component-update --disable-domain-reliability --disable-sync --no-pings`
 
 func main() {
 	runtime.LockOSThread() // la ventana vive en este hilo
@@ -48,8 +53,9 @@ func main() {
 
 	an, al, esc := tamanoVentana(1140, 840)
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
-		AutoFocus: true,
-		DataPath:  filepath.Join(rutas.Local, "Soplo", "WebView2"),
+		AutoFocus:  true,
+		Argumentos: argumentosSinRed,
+		DataPath:   filepath.Join(rutas.Local, "Soplo", "WebView2"),
 		WindowOptions: webview2.WindowOptions{
 			Title: "Soplo", Width: an, Height: al, IconId: 1, Center: true,
 		},
@@ -60,12 +66,23 @@ func main() {
 	}
 	w.SetSize(int(420*esc), int(560*esc), webview2.HintMin)
 
+	var pendientes atomic.Int64
 	enviar := func(e any) {
 		b, err := json.Marshal(e) // json.Marshal escapa <, > y &
 		if err == nil {
-			w.Dispatch(func() { w.Eval("window.recibir(" + string(b) + ")") })
+			pendientes.Add(1)
+			w.Dispatch(func() { pendientes.Add(-1); w.Eval("window.recibir(" + string(b) + ")") })
 		}
 	}
+	// Mientras se arrastra la ventana, Windows descarta los avisos al hilo y los
+	// mensajes quedan en cola. Este toque los entrega al soltarla.
+	go func() {
+		for range time.Tick(300 * time.Millisecond) {
+			if pendientes.Load() > 0 {
+				w.Dispatch(func() {})
+			}
+		}
+	}()
 	var ocupado atomic.Bool
 	// La página solo puede pedir estas dos cosas; nunca manda rutas.
 	lanzar := func(f func()) bool {

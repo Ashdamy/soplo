@@ -110,6 +110,18 @@ No. Libera muy poco y puede dañar el sistema.
 No. Lo que requiera esos permisos se deja como está y se cuenta como omitido.
 </details>
 
+<details>
+<summary><b>¿Cómo sé que no envía mis datos?</b></summary>
+<br>
+Soplo no tiene código que use internet, y además le corta la red a WebView2, el componente de Microsoft que dibuja su ventana. En cada cambio, <a href="pruebas/sin-red.ps1">una prueba automática</a> abre el programa en Windows y falla si detecta una sola conexión.
+</details>
+
+<details>
+<summary><b>¿Cómo lo desinstalo?</b></summary>
+<br>
+Borra <code>Soplo.exe</code> y la carpeta <code>%LOCALAPPDATA%\Soplo</code>, donde WebView2 guarda unos pocos MB para mostrar la ventana. No deja nada más.
+</details>
+
 ## Compilar desde el código
 
 Necesitas [Go](https://go.dev/dl/) 1.26 o más nuevo. Las librerías vienen incluidas, así que no se descarga nada más.
@@ -132,6 +144,7 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o Soplo.exe .
 | `disco.go` | La lista fija de carpetas y el borrado |
 | `apps_windows.go` | Procesos, ventanas y protecciones |
 | `ui/index.html` | Toda la interfaz |
+| `pruebas/sin-red.ps1` | Comprueba que no se conecte a internet |
 | `terceros/` | Librerías incluidas |
 
 La interfaz nunca le manda rutas al motor, solo nombres de categorías y de apps. Cada cambio se compila y se prueba en Windows con GitHub Actions.
@@ -146,7 +159,7 @@ La interfaz nunca le manda rutas al motor, solo nombres de categorías y de apps
 
 Idea y dirección del proyecto: **[Santiago Restrepo Agudelo](https://github.com/Ashdamy)**. Código e interfaz desarrollados con ayuda de Claude, de Anthropic.
 
-Usa [go-webview2](https://github.com/jchv/go-webview2), [go-winloader](https://github.com/jchv/go-winloader), [golang.org/x/sys](https://github.com/golang/sys) y la tipografía [Barlow](https://github.com/jpt/barlow), cada uno con su propia licencia.
+Usa [go-webview2](https://github.com/jchv/go-webview2), [go-winloader](https://github.com/jchv/go-winloader), [golang.org/x/sys](https://github.com/golang/sys) y la tipografía [Barlow](https://github.com/jpt/barlow), cada uno con su propia licencia. La copia de go-webview2 tiene un añadido propio para cortar la red.
 
 ## Licencia
 

@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -58,6 +59,8 @@ var categorias = map[string][]grupo{
 	"dev":    {{base: local, patrones: []string{"npm-cache/_cacache", "pip/Cache"}}},
 }
 
+// carpetas resuelve los patrones tramo a tramo. Si algún tramo por debajo de la
+// base es un enlace o una unión, se descarta: podría llevar a cualquier parte.
 func (g grupo) carpetas(r Rutas) []string {
 	b := g.base(r)
 	if !filepath.IsAbs(b) || len(b) < 4 {
@@ -65,12 +68,27 @@ func (g grupo) carpetas(r Rutas) []string {
 	}
 	var out []string
 	for _, p := range g.patrones {
-		m, _ := filepath.Glob(filepath.Join(b, filepath.FromSlash(p)))
-		for _, c := range m {
-			if i, err := os.Lstat(c); err == nil && i.IsDir() && !esEnlace(i) {
-				out = append(out, c)
+		nivel := []string{b}
+		for _, tramo := range strings.Split(p, "/") {
+			var sig []string
+			for _, d := range nivel {
+				if tramo != "*" {
+					sig = append(sig, filepath.Join(d, tramo))
+					continue
+				}
+				ents, _ := os.ReadDir(d)
+				for _, e := range ents {
+					sig = append(sig, filepath.Join(d, e.Name()))
+				}
+			}
+			nivel = nil
+			for _, d := range sig {
+				if i, err := os.Lstat(d); err == nil && i.IsDir() && !esEnlace(i) {
+					nivel = append(nivel, d)
+				}
 			}
 		}
+		out = append(out, nivel...)
 	}
 	return out
 }

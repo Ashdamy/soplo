@@ -74,6 +74,9 @@ type WebViewOptions struct {
 	// browser instance.
 	DataPath string
 
+	// Argumentos es un añadido de Soplo: argumentos extra para el navegador.
+	Argumentos string
+
 	// AutoFocus will try to keep the WebView2 widget focused when the window
 	// is focused.
 	AutoFocus bool
@@ -102,6 +105,7 @@ func NewWithOptions(options WebViewOptions) WebView {
 	chromium := edge.NewChromium()
 	chromium.MessageCallback = w.msgcb
 	chromium.DataPath = options.DataPath
+	chromium.Argumentos = options.Argumentos
 	chromium.SetPermission(edge.CoreWebView2PermissionKindClipboardRead, edge.CoreWebView2PermissionStateAllow)
 
 	w.browser = chromium

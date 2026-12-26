@@ -37,6 +37,9 @@ jobs:
           "Procesos de WebView2: $hijos"
           if ($p.MainWindowTitle -ne 'Soplo' -or $hijos -lt 1) { throw "La ventana no cargó" }
           Stop-Process $p
+      - name: Comprobar que no se conecta a internet
+        shell: pwsh
+        run: ./pruebas/sin-red.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: Soplo
