@@ -34,20 +34,31 @@ const argumentosSinRed = `--host-resolver-rules="MAP * ~NOTFOUND" --no-proxy-ser
 func main() {
 	runtime.LockOSThread() // la ventana vive en este hilo
 
+	textos, err := cargarTextos()
+	if err != nil {
+		panic(err) // van dentro del programa: solo falla si se compiló mal
+	}
+	rutas, errRutas := rutasDelUsuario()
+	guardado := ""
+	if errRutas == nil {
+		guardado = idiomaGuardado(rutas)
+	}
+	idioma := elegirIdioma(textos, guardado, idiomasDeWindows())
+	t := textos[idioma]
+
 	// Una sola copia abierta a la vez.
 	n, _ := windows.UTF16PtrFromString(`Local\SoploLimpiador`)
 	if _, err := windows.CreateMutex(nil, false, n); err == windows.ERROR_ALREADY_EXISTS {
-		aviso("Soplo ya está abierto.")
+		aviso(t["aviso_abierto"])
 		return
 	}
 
-	rutas, err := rutasDelUsuario()
-	if err != nil {
-		aviso("No pude encontrar tus carpetas de Windows, así que no voy a tocar nada.")
+	if errRutas != nil {
+		aviso(t["aviso_carpetas"])
 		return
 	}
 	if v, err := webviewloader.GetInstalledVersion(); err != nil || v == "" {
-		aviso("Falta Microsoft Edge WebView2, que Soplo usa para mostrar su ventana.\n\nWindows 11 ya lo trae. En Windows 10 descárgalo gratis de la página de Microsoft: busca \"WebView2 Runtime\".")
+		aviso(t["aviso_webview"])
 		return
 	}
 
@@ -61,7 +72,7 @@ func main() {
 		},
 	})
 	if w == nil {
-		aviso("No pude abrir la ventana de Soplo.")
+		aviso(t["aviso_ventana"])
 		os.Exit(1)
 	}
 	w.SetSize(int(420*esc), int(560*esc), webview2.HintMin)
@@ -84,7 +95,7 @@ func main() {
 		}
 	}()
 	var ocupado atomic.Bool
-	// La página solo puede pedir estas dos cosas; nunca manda rutas.
+	// La página solo puede pedir escanear, limpiar y cambiar de idioma; nunca manda rutas.
 	lanzar := func(f func()) bool {
 		if !ocupado.CompareAndSwap(false, true) {
 			return false
@@ -103,6 +114,13 @@ func main() {
 	}
 	w.Bind("soploEscanear", func() bool { return lanzar(func() { escanear(rutas, enviar) }) })
 	w.Bind("soploLimpiar", func(p Pedido) bool { return lanzar(func() { limpiar(rutas, p, enviar) }) })
+	w.Bind("soploIdioma", func(l string) {
+		if textos[l] != nil { // solo se guarda un idioma que exista
+			guardarIdioma(rutas, l)
+		}
+	})
+	inicio, _ := json.Marshal(map[string]any{"idioma": idioma, "textos": textos})
+	w.Init("window.SOPLO=" + string(inicio))
 	w.SetHtml(pagina)
 	w.Run()
 	w.Destroy()

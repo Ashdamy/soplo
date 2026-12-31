@@ -26,12 +26,9 @@
   <a href="#faq">FAQ</a>
 </p>
 
-![Soplo scans, shows junk as dust bunnies and removes it after you confirm](recursos/demo.gif)
+![Soplo scans, shows junk as dust bunnies and removes it after you confirm](recursos/en/demo.gif)
 
 <p align="center"><sub>Demo with sample data.</sub></p>
-
-> [!NOTE]
-> The app's interface is currently in Spanish only.
 
 ## Why it exists
 
@@ -41,6 +38,7 @@ Many cleaners show technical lists and a button that doesn't say what is about t
 - **You stay in charge.** You always see the full list before anything is deleted or closed.
 - **Private.** No internet connection, no account, no data sent.
 - **Small.** A single file of about 4 MB with nothing to install.
+- **In your language.** It opens in English or Spanish depending on your Windows, and you can switch from the window.
 
 ## How it works
 
@@ -50,12 +48,12 @@ Many cleaners show technical lists and a button that doesn't say what is about t
 
 | Disk | Memory |
 |---|---|
-| ![Dust bunnies sized by how much each type of file takes up](recursos/disco.png) | ![Chips showing the apps that use memory](recursos/memoria.png) |
+| ![Dust bunnies sized by how much each type of file takes up](recursos/en/disco.png) | ![Chips showing the apps that use memory](recursos/en/memoria.png) |
 
 ## Download
 
 1. Get `Soplo.exe` from [the latest release](../../releases/latest).
-2. Open it and press **Escanear mi PC** (Scan my PC).
+2. Open it and press **Scan my PC**.
 
 You need 64-bit Windows 10 or 11. Soplo uses Microsoft Edge WebView2, which ships with Windows 11. If it is missing, Soplo tells you.
 
@@ -101,7 +99,7 @@ Apps with a window are closed as if you had clicked the X, so they can ask you t
 </details>
 
 <details>
-<summary><b>What does "Compactar" (Compact) do?</b></summary>
+<summary><b>What does "Compact" do?</b></summary>
 <br>
 It lowers memory use for a while without closing anything, but apps ask for that memory again as you use them. That's why it is off by default. Closing apps is what really frees memory.
 </details>
@@ -127,7 +125,7 @@ Soplo has no code that uses the internet, and it also cuts off network access fo
 <details>
 <summary><b>How do I uninstall it?</b></summary>
 <br>
-Delete <code>Soplo.exe</code> and the <code>%LOCALAPPDATA%\Soplo</code> folder, where WebView2 keeps a few MB to display the window. Nothing else is left behind.
+Delete <code>Soplo.exe</code> and the <code>%LOCALAPPDATA%\Soplo</code> folder, which holds the language you chose and a few MB WebView2 uses to display the window. Nothing else is left behind.
 </details>
 
 ## Build from source
@@ -144,6 +142,8 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o Soplo.exe .
 ## Contributing
 
 Found a bug or have an idea? [Open an issue](../../issues/new) in English or Spanish and include your Windows version, what you expected and what happened. Pull requests are welcome too.
+
+**Translating Soplo** is a good first contribution and needs no programming: copy `ui/idiomas/en.json`, save it under your language code (for example `fr.json`) and translate the texts, leaving anything in braces such as `{n}` unchanged. The tests tell you if something is missing.
 
 ## Credits
 

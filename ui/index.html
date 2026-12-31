@@ -36,6 +36,9 @@ button:disabled{opacity:.6;cursor:default}
 #hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:22px 44px}
 .top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .brand{font-size:32px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+#lang{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;padding:0 10px;color:#fff;background:var(--pcb);cursor:pointer}
+#lang:disabled{opacity:.6;cursor:default}
 h1{font-size:clamp(38px,5.4vw,66px);text-wrap:balance}
 #lead{font-size:19px;color:var(--soft);margin:16px 0 26px;max-width:44ch}
 #fan{width:100%;max-width:430px;justify-self:end;display:block}
@@ -49,14 +52,14 @@ h1{font-size:clamp(38px,5.4vw,66px);text-wrap:balance}
 <section id="hero">
 <svg id="traces" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 90h240l70 70v440M0 130h210l60 60v410M0 170h180l50 50v380M1200 60H900l-90 90v450M1200 100H930l-80 80v420M1200 520h-200l-60 80M520 0v60l60 60h90l50 50v430M560 0v44l44 44h90l66 66v446"/><g fill="#1a2ea8"><circle cx="180" cy="170" r="11"/><circle cx="930" cy="100" r="11"/><circle cx="604" cy="88" r="11"/><circle cx="1000" cy="520" r="11"/></g></svg>
 <div class="w">
-  <div class="top"><div class="brand c">Soplo</div><button class="b" id="scan">Volver a escanear</button></div>
+  <div class="top"><div class="brand c">Soplo</div><div class="ops"><select class="b" id="lang" data-ta="idioma"></select><button class="b" id="scan" data-t="reescanear"></button></div></div>
   <div>
     <h1 id="title" role="status"></h1>
     <p id="lead"></p>
     <button class="go" id="main"></button>
     <div id="note" role="status" hidden><p id="noteText"></p></div>
   </div>
-  <svg id="fan" viewBox="0 0 400 400" role="img" aria-label="Ventilador del PC"><rect width="400" height="400" rx="34" fill="#0e0f14"/><path d="M34 0h332a34 34 0 0 1 34 34v8H0v-8A34 34 0 0 1 34 0Z" fill="#1b1d26"/><circle cx="200" cy="200" r="182" fill="#262936"/><circle cx="200" cy="200" r="174" fill="#07080b"/><g id="rot"></g><circle cx="200" cy="200" r="52" fill="#1b1d26"/><circle cx="200" cy="200" r="42" fill="#efe6d4"/><text x="200" y="209" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="28" fill="#0e0f14">Soplo</text><g fill="#3a3e4e"><circle cx="30" cy="30" r="13"/><circle cx="370" cy="30" r="13"/><circle cx="30" cy="370" r="13"/><circle cx="370" cy="370" r="13"/></g><g stroke="#0e0f14" stroke-width="4"><path d="M22 30h16M362 30h16M22 370h16M362 370h16"/></g></svg>
+  <svg id="fan" viewBox="0 0 400 400" role="img" data-ta="ventilador"><rect width="400" height="400" rx="34" fill="#0e0f14"/><path d="M34 0h332a34 34 0 0 1 34 34v8H0v-8A34 34 0 0 1 34 0Z" fill="#1b1d26"/><circle cx="200" cy="200" r="182" fill="#262936"/><circle cx="200" cy="200" r="174" fill="#07080b"/><g id="rot"></g><circle cx="200" cy="200" r="52" fill="#1b1d26"/><circle cx="200" cy="200" r="42" fill="#efe6d4"/><text x="200" y="209" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="28" fill="#0e0f14">Soplo</text><g fill="#3a3e4e"><circle cx="30" cy="30" r="13"/><circle cx="370" cy="30" r="13"/><circle cx="30" cy="370" r="13"/><circle cx="370" cy="370" r="13"/></g><g stroke="#0e0f14" stroke-width="4"><path d="M22 30h16M362 30h16M22 370h16M362 370h16"/></g></svg>
 </div></section>
 
 <style>
@@ -82,8 +85,8 @@ h2{font-size:38px}
 </style>
 <main id="parts"><div class="w">
 <section class="part" id="ssd">
-  <div class="hd"><h2>Basura en tu disco</h2><span class="c" id="diskT"></span></div>
-  <p class="how">Cada pelusa es un tipo de archivo que puedes borrar. Las despiertas se van y las dormidas se quedan. Toca una para cambiarla.</p>
+  <div class="hd"><h2 data-t="disco"></h2><span class="c" id="diskT"></span></div>
+  <p class="how" data-t="disco_como"></p>
   <div id="lint"></div>
   <div class="say" id="sayC" aria-live="polite"></div>
 </section>
@@ -102,8 +105,8 @@ h2{font-size:38px}
 #all{margin-top:14px}
 </style>
 <section class="part" id="ram">
-  <div class="hd"><h2>Apps que gastan memoria</h2><span class="c" id="ramT"></span></div>
-  <p class="how">La memoria RAM es el espacio donde trabajan tus apps: si se llena, el PC va lento. Los chips claros se van a cerrar y los oscuros se quedan. Toca uno para cambiarlo.</p>
+  <div class="hd"><h2 data-t="ram"></h2><span class="c" id="ramT"></span></div>
+  <p class="how" data-t="ram_como"></p>
   <div class="use" id="use" aria-hidden="true"></div>
   <div id="chips"></div>
   <div class="say" id="sayA" aria-live="polite"></div>
@@ -132,34 +135,29 @@ dialog :focus-visible{outline-color:var(--pcb)}
 .row small{grid-column:2/-1;font-size:14px;color:#574f3f}
 .row span{overflow-wrap:anywhere;font-weight:500}
 </style>
-<div id="bar" hidden><div class="w"><span class="c" id="sum"></span><button class="b" id="main2">Limpiar</button></div></div>
+<div id="bar" hidden><div class="w"><span class="c" id="sum"></span><button class="b" id="main2" data-t="limpiar"></button></div></div>
 <dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><div id="dlgB"></div><div class="acts" id="dlgA"></div></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i),MB=1048576,GB=1024*MB;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const nf=(n,d)=>n.toLocaleString('es-CO',{maximumFractionDigits:d,minimumFractionDigits:d});
+/* Los textos viven en ui/idiomas/*.json. Soplo.exe los entrega en window.SOPLO y elige el idioma de Windows. */
+const LG=window.SOPLO||{idioma:'es',textos:{es:{}}};let idi=LG.idioma;
+const T=(k,v={})=>(LG.textos[idi][k]??k).replace(/\{(\w+)\}/g,(x,n)=>v[n]??x);
+const nf=(n,d)=>n.toLocaleString(LG.textos[idi]._region,{maximumFractionDigits:d,minimumFractionDigits:d});
 const fmt=b=>b>=GB?nf(b/GB,b>=100*GB?0:1)+'\u00a0GB':b>=MB?nf(b/MB,0)+'\u00a0MB':b>0?'<1 MB':'0 MB';
-const pl=(n,a,b)=>nf(n,0)+' '+(n===1?a:b);
-// nombre, recomendada, qué es, qué pasa si se borra
-const CATS={
- temp:['Sobras de tus apps',1,'Archivos de paso que los programas e instaladores dejaron olvidados.','Nada, ya no se usan. Solo se tocan los que tienen más de 24 horas.'],
- wtemp:['Sobras de Windows',1,'Lo mismo, pero dejado por el sistema.','Nada. Lo que pida permiso de administrador se queda donde está.'],
- nav:['Caché del navegador',1,'Copias de imágenes y páginas que ya visitaste en Chrome, Edge, Brave, Opera o Firefox.','Las webs cargan un pelín más lento la primera vez. Tus contraseñas, historial y sesiones no se tocan.'],
- apps:['Caché de Discord, VS Code y Slack',1,'Imágenes y datos que esas apps guardaron para abrir más rápido.','La próxima vez los descargan de nuevo. Tus chats y proyectos siguen ahí.'],
- thumbs:['Miniaturas de fotos',1,'Las vistas previas pequeñas que ves en las carpetas.','Windows las vuelve a crear. Tus fotos no se tocan.'],
- dumps:['Informes de errores',1,'Reportes que se guardan cuando un programa se cierra mal.','Nada, salvo que estés investigando un fallo.'],
- gpu:['Caché de juegos',0,'Gráficos ya preparados para que los juegos arranquen rápido.','El próximo arranque de un juego puede tardar más. Por eso viene dormida.'],
- dev:['Descargas de npm y pip',0,'Paquetes de programación que ya bajaste alguna vez.','Se bajan otra vez cuando los instales. Por eso viene dormida.'],
- bin:['Papelera',0,'Todo lo que mandaste a la papelera de reciclaje.','Se pierde para siempre. Mírala antes de despertarla.']};
+const pl=(n,k)=>T(k+(n===1?'_1':'_n'),{n:nf(n,0)});
+// Qué categorías vienen marcadas. Sus textos son cat_<id>, cat_<id>_que y cat_<id>_borrar.
+const CATS={temp:1,wtemp:1,nav:1,apps:1,thumbs:1,dumps:1,gpu:0,dev:0,bin:0};
+const cat=(id,p='')=>T('cat_'+id+p);
 // Apps que suelen quedarse en segundo plano. Solo se sugieren si no tienen ventana.
 const SUG=/^(discord|spotify|steam|steamwebhelper|epicgameslauncher|epicwebhelper|ms-?teams|skype|zoom|slack|telegram|adobe.*|ccxprocess|cclibrary|creative cloud.*|coresync|googleupdate|microsoftedgeupdate|jusched|jucheck|chrome|msedge|brave|opera|eadesktop|eabackgroundservice|upc|ubisoftconnect|battle\.net|riotclient.*|copilot)$/i;
 let S,sel,ap,busy=false,compact=false,lastC=null,lastA=null;
 const SUGN=a=>!a.win&&!a.store&&SUG.test(a.id);
 function take(m){
  if(m.t==='mem')S.mem=m;
- if(m.t==='cat'){S.cats.push(m);if(CATS[m.id][1]&&libre(m))sel.add(m.id)}
+ if(m.t==='cat'){S.cats.push(m);if(CATS[m.id]&&libre(m))sel.add(m.id)}
  if(m.t==='app'){S.apps.push(m);if(SUGN(m))ap.add(m.id)}
 }
 // Las cachés de una app abierta solo se pueden borrar si también se va a cerrar esa app
@@ -171,7 +169,7 @@ const reset=()=>{S={mem:null,cats:[],apps:[]};sel=new Set;ap=new Set;compact=fal
 const name=a=>a.n;
 const freeB=()=>S.cats.filter(c=>sel.has(c.id)).reduce((t,c)=>t+libre(c),0);
 const freeR=()=>S.apps.filter(a=>ap.has(a.id)).reduce((t,a)=>t+a.ws,0);
-const kind=a=>a.win?'La tienes abierta':a.store?'Puede estar abierta':'Corre escondida';
+const kind=a=>a.win?T('corta_abierta'):a.store?T('corta_tienda'):T('corta_oculta');
 
 /* Pelusa: bola de pelos dibujada con trazos; el azar sale del id para que siempre sea la misma */
 function lint(id,r,on){
@@ -186,61 +184,61 @@ function render(){
  S.apps.sort((a,b)=>b.ws-a.ws);
  $('parts').hidden=!m;
  const cats=S.cats.filter(c=>todo(c)>0),mx=Math.max(1,...cats.map(todo));
- $('lint').innerHTML=cats.map(c=>{const lb=libre(c),on=sel.has(c.id)&&lb>0;return`<button class="pel" data-c="${c.id}" aria-pressed="${on}" ${off}>${lint(c.id,58+72*Math.sqrt(todo(c)/mx)|0,on)}<span class="c">${fmt(lb||todo(c))}</span><span>${CATS[c.id][0]}<br>${on?'Se va':lb?'Se queda':'En uso'}</span></button>`}).join('')||(busy?'':'<p class="how">Tu disco está limpio. No quedan pelusas.</p>');
+ $('lint').innerHTML=cats.map(c=>{const lb=libre(c),on=sel.has(c.id)&&lb>0;return`<button class="pel" data-c="${c.id}" aria-pressed="${on}" ${off}>${lint(c.id,58+72*Math.sqrt(todo(c)/mx)|0,on)}<span class="c">${fmt(lb||todo(c))}</span><span>${cat(c.id)}<br>${on?T('se_va'):lb?T('se_queda'):T('en_uso')}</span></button>`}).join('')||(busy?'':`<p class="how">${T('limpio')}</p>`);
  // En la placa van las marcadas y las más pesadas; el resto está en "Ver todas"
  const show=[...S.apps].sort((a,b)=>ap.has(b.id)-ap.has(a.id)||b.ws-a.ws).slice(0,Math.max(8,Math.min(ap.size,12))).sort((a,b)=>b.ws-a.ws);
- $('chips').innerHTML=show.map(a=>`<button class="chip" data-a="${esc(a.id)}" aria-pressed="${ap.has(a.id)}" ${off}><span class="c">${esc(name(a))}</span><small>${fmt(a.ws)}<br>${ap.has(a.id)?'Se cierra':'Se queda'}</small></button>`).join('');
- $('all').textContent=`Ver todas las apps (${S.apps.length})`;$('all').hidden=!S.apps.length;$('all').disabled=!!busy;
- if(m){$('diskT').textContent=`${fmt(m.df)} libres de ${fmt(m.dt)}`;$('ramT').textContent=`${fmt(m.total-m.free)} de ${fmt(m.total)} en uso`;
+ $('chips').innerHTML=show.map(a=>`<button class="chip" data-a="${esc(a.id)}" aria-pressed="${ap.has(a.id)}" ${off}><span class="c">${esc(name(a))}</span><small>${fmt(a.ws)}<br>${ap.has(a.id)?T('se_cierra'):T('se_queda')}</small></button>`).join('');
+ $('all').textContent=T('ver_todas',{n:S.apps.length});$('all').hidden=!S.apps.length;$('all').disabled=!!busy;
+ if(m){$('diskT').textContent=`${T('libres',{a:fmt(m.df),b:fmt(m.dt)})}`;$('ramT').textContent=`${T('usados',{a:fmt(m.total-m.free),b:fmt(m.total)})}`;
   const r=freeR()/m.total*100;$('use').innerHTML=`<i style="width:${Math.max(0,(m.total-m.free)/m.total*100-r)}%;background:#4b63f0"></i><i style="width:${r}%;background:var(--bone)"></i>`}
  say();summary();
 }
 function say(){
  const c=S.cats.find(c=>c.id===lastC&&todo(c))||S.cats.filter(todo).sort((a,b)=>todo(b)-todo(a))[0];
- $('sayC').hidden=!c;if(c){const t=CATS[c.id];$('sayC').innerHTML=`<b>${t[0]}</b><p>${t[2]}</p><p><b>¿Qué pasa si la borro?</b> ${t[3]}</p>`+(quien(c)?`<p><b>Abierto ahora: ${esc(quien(c))}.</b> Su caché no se toca mientras se usa. Ciérralo y vuelve a escanear, o márcalo abajo para cerrarlo.</p>`:'')}
+ $('sayC').hidden=!c;if(c){$('sayC').innerHTML=`<b>${cat(c.id)}</b><p>${cat(c.id,'_que')}</p><p><b>${T('si_borro')}</b> ${cat(c.id,'_borrar')}</p>`+(quien(c)?`<p><b>${T('abierto_ahora',{apps:esc(quien(c))})}</b> ${T('abierto_como')}</p>`:'')}
  const a=S.apps.find(a=>a.id===lastA)||S.apps.find(a=>ap.has(a.id))||S.apps[0];
- $('sayA').hidden=!a;if(a)$('sayA').innerHTML=`<b>${esc(name(a))}</b><p>${a.win?'La tienes abierta ahora mismo. Si la marcas, guarda antes tu trabajo.':a.store?'Es de la tienda de Windows y no puedo saber si la tienes a la vista. Revísalo antes de cerrarla.':'Está corriendo sin ninguna ventana a la vista.'}</p><p><b>¿Qué pasa si la cierro?</b> Recuperas unos ${fmt(a.ws)} de memoria. No se desinstala y la puedes abrir cuando quieras.</p>`;
+ $('sayA').hidden=!a;if(a)$('sayA').innerHTML=`<b>${esc(name(a))}</b><p>${a.win?T('app_abierta'):a.store?T('app_tienda'):T('app_oculta')}</p><p><b>${T('si_cierro')}</b> ${T('cierro',{n:fmt(a.ws)})}</p>`;
 }
 function summary(){
  const b=freeB(),n=ap.size,m=S.mem,junk=S.cats.reduce((t,c)=>t+todo(c),0);
- const any=b||n||compact,act=[b&&'borrar '+fmt(b),n&&'cerrar '+pl(n,'app','apps'),!b&&!n&&compact&&'compactar la memoria'].filter(Boolean).join(' y ');
+ const any=b||n||compact,act=[b&&T('acc_borrar',{n:fmt(b)}),n&&T('acc_cerrar',{n:pl(n,'app')}),!b&&!n&&compact&&T('acc_compactar')].filter(Boolean).join(T('y'));
  $('main').disabled=$('main2').disabled=!!busy||!!(m&&!any);
- if(busy){$('title').textContent=busy;$('lead').textContent='No cierres esta ventana.';$('main').textContent='Un momento…'}
- else if(!m){$('title').textContent='Vamos a ver qué está frenando tu PC';$('lead').textContent='Primero reviso y te muestro lo que encuentre. No borro ni cierro nada sin preguntarte.';$('main').textContent='Escanear mi PC'}
+ if(busy){$('title').textContent=busy;$('lead').textContent=T('no_cierres');$('main').textContent=T('un_momento')}
+ else if(!m){$('title').textContent=T('inicio');$('lead').textContent=T('inicio_como');$('main').textContent=T('escanear')}
  else{
-  $('title').textContent=b||n?'Puedes liberar '+[b&&fmt(b)+' de disco',n&&fmt(freeR())+' de memoria'].filter(Boolean).join(' y '):junk?'Tú eliges qué se va':'Tu PC está limpio';
-  $('lead').textContent=any?'Ya marqué lo que es seguro quitar. Puedes limpiar de una vez o bajar y elegir tú.':'No hay nada marcado. Baja y toca lo que quieras quitar.';
-  $('main').textContent=any?act[0].toUpperCase()+act.slice(1):'Nada marcado';
+  $('title').textContent=b||n?T('liberar',{que:[b&&T('de_disco',{n:fmt(b)}),n&&T('de_memoria',{n:fmt(freeR())})].filter(Boolean).join(T('y'))}):junk?T('tu_eliges'):T('pc_limpio');
+  $('lead').textContent=any?T('marcado'):T('sin_marcar');
+  $('main').textContent=any?act[0].toUpperCase()+act.slice(1):T('nada');
  }
- $('sum').textContent=busy||(any?'Vas a '+act:'Nada marcado');
- $('scan').hidden=!m;$('scan').disabled=!!busy;
+ $('sum').textContent=busy||(any?T('vas_a',{que:act}):T('nada'));
+ $('lang').disabled=!!busy;$('scan').hidden=!m;$('scan').disabled=!!busy;
 }
 $('lint').onclick=e=>{const b=e.target.closest('.pel');if(!b||busy)return;const i=lastC=b.dataset.c;sel.has(i)?sel.delete(i):sel.add(i);render();$('lint').querySelector(`[data-c="${i}"]`)?.focus({preventScroll:true})};
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b||busy)return;const n=lastA=b.dataset.a;ap.has(n)?ap.delete(n):ap.add(n);render();[...$('chips').children].find(x=>x.dataset.a===n)?.focus({preventScroll:true})};
 $('all').onclick=()=>{
- box('Todas tus apps',`<p>Marca las que quieras cerrar. Windows, los controladores y los antivirus más comunes están protegidos y no salen aquí.</p><input id="q" type="search" placeholder="Buscar app" aria-label="Buscar app"><div id="rows"></div><label class="row"><input type="checkbox" id="cp" ${compact?'checked':''}><span>Compactar las que se quedan escondidas</span><small>Baja el consumo un rato sin cerrar nada. Es temporal: cerrar apps es lo que libera de verdad.</small></label>`,[['Listo',null,'go']]);
- const f=()=>{const q=$('q').value.trim().toLowerCase();$('rows').innerHTML=S.apps.filter(a=>(a.n+' '+a.id).toLowerCase().includes(q)).map(a=>`<label class="row"><input type="checkbox" data-a="${esc(a.id)}" ${ap.has(a.id)?'checked':''}><span>${esc(name(a))}</span><span>${fmt(a.ws)}</span><small>${kind(a)}</small></label>`).join('')||'<p>Ninguna app coincide.</p>'};
+ box(T('todas'),`<p>${T('todas_como')}</p><input id="q" type="search" placeholder="${T('buscar')}" aria-label="${T('buscar')}"><div id="rows"></div><label class="row"><input type="checkbox" id="cp" ${compact?'checked':''}><span>${T('compactar')}</span><small>${T('compactar_como')}</small></label>`,[[T('listo'),null,'go']]);
+ const f=()=>{const q=$('q').value.trim().toLowerCase();$('rows').innerHTML=S.apps.filter(a=>(a.n+' '+a.id).toLowerCase().includes(q)).map(a=>`<label class="row"><input type="checkbox" data-a="${esc(a.id)}" ${ap.has(a.id)?'checked':''}><span>${esc(name(a))}</span><span>${fmt(a.ws)}</span><small>${kind(a)}</small></label>`).join('')||`<p>${T('sin_coincidencia')}</p>`};
  f();$('q').oninput=f;$('rows').onchange=e=>{const n=lastA=e.target.dataset.a;e.target.checked?ap.add(n):ap.delete(n);render()};$('cp').onchange=e=>{compact=e.target.checked;render()};
 };
 const seen=new IntersectionObserver(([e])=>{$('bar').hidden=e.isIntersecting||!S.mem});seen.observe($('main'));
 const fly=(a,v)=>{for(const e of document.querySelectorAll(`[data-${a}]`))if(e.dataset[a]===v)e.classList.add('out')};
 
-/* El programa manda lo que encuentra a window.recibir. La página nunca envía rutas, solo nombres de categorías y de apps. */
+/* El programa manda lo que encuentra a window.recibir. La página nunca envía rutas, solo nombres de categorías, de apps y de idiomas. */
 let oir=null;
 window.recibir=m=>oir?.(m);
 const note=t=>{$('note').hidden=!t;$('noteText').textContent=t||''};
 function pedir(fn,arg,on){
  return new Promise((ok,no)=>{
-  if(!window[fn])return no(Error('Esta ventana solo funciona dentro de Soplo.exe.'));
-  oir=m=>{if(m.t==='fin'){oir=null;ok()}else if(m.t==='error'){oir=null;no(Error('Algo falló a mitad de camino.'))}else on(m)};
-  window[fn](...(arg?[arg]:[])).then(s=>{if(!s){oir=null;no(Error('Soplo todavía está trabajando. Espera un momento.'))}},e=>{oir=null;no(Error(String(e)))});
+  if(!window[fn])return no(Error(T('fuera')));
+  oir=m=>{if(m.t==='fin'){oir=null;ok()}else if(m.t==='error'){oir=null;no(Error(T('fallo')))}else on(m)};
+  window[fn](...(arg?[arg]:[])).then(s=>{if(!s){oir=null;no(Error(T('ocupado')))}},e=>{oir=null;no(Error(String(e)))});
  });
 }
 async function scan(){
- if(busy)return;reset();busy='Buscando pelusas…';note('');render();
- try{await pedir('soploEscanear',null,m=>{if(m.t==='inicio'){busy='Buscando: '+CATS[m.id][0]+'…';summary()}else take(m)});
-  S.cats.forEach(c=>{if(CATS[c.id][1]&&libre(c))sel.add(c.id)})}
- catch(e){reset();note('No se pudo completar. '+e.message)}
+ if(busy)return;reset();busy=T('buscando');note('');render();
+ try{await pedir('soploEscanear',null,m=>{if(m.t==='inicio'){busy=T('buscando_en',{que:cat(m.id)});summary()}else take(m)});
+  S.cats.forEach(c=>{if(CATS[c.id]&&libre(c))sel.add(c.id)})}
+ catch(e){reset();note(T('no_completo',{error:e.message}))}
  busy=false;render();
 }
 $('scan').onclick=scan;
@@ -251,22 +249,22 @@ function review(){
  if(!S.mem)return scan();
  const cs=S.cats.filter(c=>sel.has(c.id)&&libre(c)),as=S.apps.filter(a=>ap.has(a.id)),cp=compact;
  const ul=x=>'<ul>'+x.map(i=>`<li>${i}</li>`).join('')+'</ul>';
- box('¿Soplamos esto?',
-  (cs.length?`<h3>Se borra: ${fmt(freeB())}</h3>`+ul(cs.map(c=>`${CATS[c.id][0]}, ${fmt(libre(c))}`)):'')+
-  (as.length?`<h3>Se cierra: ${pl(as.length,'app','apps')}</h3>`+ul(as.map(a=>`${esc(name(a))}, ${fmt(a.ws)}`)):'')+
-  (cp?'<h3>Se compacta</h3>'+ul(['Las demás apps escondidas']):'')+
-  (as.length?'<p class="warn">Guarda tu trabajo. Las apps escondidas se cierran de golpe, y puede cortarse una llamada o una descarga.</p>':'')+
-  (cs.some(c=>c.id==='bin')?'<p class="warn">Lo que hay en la papelera no se podrá recuperar.</p>':'')+
-  (cs.length?'<p>Lo borrado no se puede deshacer.</p>':''),
-  [['Todavía no'],['Sí, soplar',()=>{scrollTo({top:$('parts').offsetTop-20});clean(cs,as,cp)},'go']]);
+ box(T('confirmar'),
+  (cs.length?`<h3>${T('se_borra',{n:fmt(freeB())})}</h3>`+ul(cs.map(c=>`${cat(c.id)}, ${fmt(libre(c))}`)):'')+
+  (as.length?`<h3>${T('se_cierran',{n:pl(as.length,'app')})}</h3>`+ul(as.map(a=>`${esc(name(a))}, ${fmt(a.ws)}`)):'')+
+  (cp?`<h3>${T('se_compacta')}</h3>`+ul([T('demas')]):'')+
+  (as.length?`<p class="warn">${T('guarda')}</p>`:'')+
+  (cs.some(c=>c.id==='bin')?`<p class="warn">${T('papelera_aviso')}</p>`:'')+
+  (cs.length?`<p>${T('sin_deshacer')}</p>`:''),
+  [[T('todavia_no')],[T('si_soplar'),()=>{scrollTo({top:$('parts').offsetTop-20});clean(cs,as,cp)},'go']]);
 }
 $('main').onclick=$('main2').onclick=review;
 async function clean(cs,as,cp){
  if(busy)return;
  const before=S.mem,nom=Object.fromEntries(as.map(a=>[a.id,a.n])),out=[],cl=[];let after=null,err=null;
- busy='Soplando…';render();
+ busy=T('soplando');render();
  const on=m=>{
-  if(m.t==='inicio')busy='Soplando: '+CATS[m.id][0]+'…';
+  if(m.t==='inicio')busy=T('soplando_en',{que:cat(m.id)});
   if(m.t==='borrado'){out.push(m);if(m.n)fly('c',m.id)}
   if(m.t==='cierre'){cl.push(m);if(m.r==='ok')fly('a',m.id)}
   if(m.t==='mem')after=m;
@@ -276,22 +274,30 @@ async function clean(cs,as,cp){
  busy=false;await scan();
  const b=out.reduce((t,d)=>t+d.b,0),sk=out.reduce((t,d)=>t+d.s,0),ram=after?after.free-before.free:0,ok=cl.filter(c=>c.r==='ok').length;
  const l=r=>cl.filter(c=>c.r===r).map(c=>esc(nom[c.id]||c.id)).join(', '),ab=[...new Set(out.map(d=>d.abiertas).filter(Boolean))].join(', ');
- if(err)note('La limpieza se quedó a medias. '+err.message);
- box(err?'Quedó a medias':'¡Listo, soplado!','<ul>'+[
-  cs.length&&`Borré ${fmt(b)} del disco`,
-  after&&(ok||cp)&&(ram>0?`Tienes ${fmt(ram)} más de memoria libre`:'La memoria libre no subió: otras apps ocuparon lo que se soltó'),
-  ok&&`Cerré ${pl(ok,'app','apps')}`,
-  sk&&`Dejé ${pl(sk,'archivo','archivos')} porque están en uso o piden administrador`,
-  ab&&`No toqué la caché de ${esc(ab)} porque está abierto`,
-  l('pregunta')&&`Siguen abiertas, quizá esperando que guardes: ${l('pregunta')}`,
-  l('sigue')&&`Volvieron a abrirse, pasaron a segundo plano o no se dejaron cerrar: ${l('sigue')}`].filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>',[['Listo',null,'go']]);
+ if(err)note(T('a_medias_como',{error:err.message}));
+ box(err?T('a_medias'):T('soplado'),'<ul>'+[
+  cs.length&&T('r_borre',{n:fmt(b)}),
+  after&&(ok||cp)&&(ram>0?T('r_memoria',{n:fmt(ram)}):T('r_sin_memoria')),
+  ok&&T('r_cerre',{n:pl(ok,'app')}),
+  sk&&T('r_deje',{n:pl(sk,'archivo')}),
+  ab&&T('r_abierto',{apps:esc(ab)}),
+  l('pregunta')&&T('r_pregunta',{apps:l('pregunta')}),
+  l('sigue')&&T('r_sigue',{apps:l('sigue')})].filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>',[[T('listo'),null,'go']]);
 }
+function pintar(){
+ document.documentElement.lang=idi;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);
+ for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',T(e.dataset.ta));
+ render();
+}
+$('lang').innerHTML=Object.keys(LG.textos).map(l=>`<option value="${l}">${LG.textos[l]._nombre}</option>`).join('');$('lang').value=idi;
+$('lang').onchange=e=>{idi=e.target.value;note('');pintar();window.soploIdioma?.(idi)};
 $('rot').innerHTML=[0,1,2,3,4,5,6].map(i=>`<g transform="rotate(${i*360/7} 200 200)"><path d="M186 160C176 110 190 60 240 38C268 46 292 60 310 80C262 86 232 118 222 168Z" fill="#5a70f5"/><path d="M222 168C232 118 262 86 310 80C304 73 298 68 291 63C246 76 216 112 210 163Z" fill="#8c9cff"/></g>`).join('');
 // Esto es un programa, no una web: nada de recargar, imprimir ni abrir archivos soltados encima
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(/^f([1-9]|1[0-2])$/.test(k)&&!e.altKey||e.altKey&&/^arrow(left|right)$/.test(k)||(e.ctrlKey||e.metaKey)&&!e.altKey&&!'acvxz'.includes(k)&&k.length===1)e.preventDefault()},true);
 for(const t of['dragover','drop'])addEventListener(t,e=>e.preventDefault(),true);
 for(const t of['mousedown','mouseup'])addEventListener(t,e=>{if(e.button>2)e.preventDefault()},true);
-reset();render();
+reset();pintar();
 }
 </script>
 </body>

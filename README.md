@@ -38,6 +38,7 @@ Muchos limpiadores muestran listas técnicas y un botón que no explica qué va 
 - **Con tu permiso.** Siempre ves la lista completa antes de borrar o cerrar algo.
 - **Privado.** No se conecta a internet, no pide cuenta y no envía datos.
 - **Ligero.** Es un solo archivo de unos 4 MB que no se instala.
+- **En tu idioma.** Se abre en español o en inglés según tu Windows, y puedes cambiarlo desde la ventana.
 
 ## Cómo funciona
 
@@ -124,7 +125,7 @@ Soplo no tiene código que use internet, y además le corta la red a WebView2, e
 <details>
 <summary><b>¿Cómo lo desinstalo?</b></summary>
 <br>
-Borra <code>Soplo.exe</code> y la carpeta <code>%LOCALAPPDATA%\Soplo</code>, donde WebView2 guarda unos pocos MB para mostrar la ventana. No deja nada más.
+Borra <code>Soplo.exe</code> y la carpeta <code>%LOCALAPPDATA%\Soplo</code>, donde quedan el idioma que elegiste y unos pocos MB que WebView2 usa para mostrar la ventana. No deja nada más.
 </details>
 
 ## Compilar desde el código
@@ -148,17 +149,21 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o Soplo.exe .
 | `trabajo.go` | Los dos trabajos: escanear y limpiar |
 | `disco.go` | La lista fija de carpetas y el borrado |
 | `apps_windows.go` | Procesos, ventanas y protecciones |
+| `idiomas.go` | Elige el idioma según Windows |
 | `ui/index.html` | Toda la interfaz |
+| `ui/idiomas/` | Los textos, un archivo por idioma |
 | `pruebas/sin-red.ps1` | Comprueba que no se conecte a internet |
 | `terceros/` | Librerías incluidas |
 
-La interfaz nunca le manda rutas al motor, solo nombres de categorías y de apps. Cada cambio se compila y se prueba en Windows con GitHub Actions.
+La interfaz nunca le manda rutas al motor, solo nombres de categorías, de apps y de idiomas. Cada cambio se compila y se prueba en Windows con GitHub Actions.
 
 </details>
 
 ## Participar
 
 ¿Encontraste un fallo o tienes una idea? [Abre un issue](../../issues/new) y cuenta qué versión de Windows usas, qué esperabas y qué pasó. Los pull requests también son bienvenidos.
+
+**Traducir Soplo a otro idioma** es una buena forma de empezar y no hace falta programar: copia `ui/idiomas/es.json`, guárdalo con el código de tu idioma (por ejemplo `pt.json`) y traduce los textos, sin cambiar lo que va entre llaves, como `{n}`. Las pruebas avisan si falta algo.
 
 ## Créditos
 
